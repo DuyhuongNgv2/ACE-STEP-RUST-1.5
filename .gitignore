@@ -1,0 +1,9 @@
+/target
+*.safetensors
+*.pt
+models/*
+!models/README.md
+outputs/*
+!outputs/README.md
+dataset/
+*.wav

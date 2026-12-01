@@ -1,0 +1,79 @@
+{
+ "qwen_cap_ids": [
+  8
+ ],
+ "qwen_lyr_ids": [
+  6
+ ],
+ "qwen_text_hidden": [
+  8,
+  1024
+ ],
+ "qwen_lyric_emb": [
+  6,
+  1024
+ ],
+ "lm_logits": [
+  1,
+  217204
+ ],
+ "timbre_acoustic": [
+  8,
+  64
+ ],
+ "condition_out": [
+  15,
+  2048
+ ],
+ "fsq_input": [
+  4,
+  2048
+ ],
+ "fsq_quantized": [
+  4,
+  2048
+ ],
+ "fsq_indices": [
+  4
+ ],
+ "detok_out": [
+  20,
+  64
+ ],
+ "dit_latents": [
+  20,
+  64
+ ],
+ "dit_context": [
+  20,
+  128
+ ],
+ "dit_velocity": [
+  20,
+  64
+ ],
+ "vae_latent": [
+  64,
+  2
+ ],
+ "vae_out": [
+  2,
+  3840
+ ],
+ "philox_normals": [
+  1,
+  16
+ ],
+ "e2e_noise": [
+  20,
+  64
+ ],
+ "e2e_latent": [
+  20,
+  64
+ ],
+ "e2e_audio": [
+  2,
+  38400
+ ]
+}

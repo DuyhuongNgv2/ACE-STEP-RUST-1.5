@@ -1,0 +1,7 @@
+# ACE-Step Rust Native sample configuration
+model_dir = "models"
+output_dir = "outputs"
+dit_model = "acestep-v15-turbo"
+lm_model = "acestep-5Hz-lm-0.6B"
+addr = "127.0.0.1:7860"
+vram_gb = 12
