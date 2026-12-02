@@ -7,3 +7,5 @@ outputs/*
 !outputs/README.md
 dataset/
 *.wav
+shadow_fixtures/
+shadow_after.log

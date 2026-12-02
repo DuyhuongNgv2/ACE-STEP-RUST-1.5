@@ -57,8 +57,10 @@ pub fn rms_norm(x: &T, weight: &[f32], eps: f32) -> T {
     let mut out = vec![0f32; x.numel()];
     for r in 0..rows {
         let row = &x.data[r * d..(r + 1) * d];
-        let ms: f32 = row.iter().map(|v| v * v).sum::<f32>() / d as f32;
-        let inv = 1.0 / (ms + eps).sqrt();
+        // f64 accumulation: sequential f32 summation drifts from pairwise/BLAS
+        // reference sums over long rows (shadow fingerprint dit_velocity).
+        let ms: f64 = row.iter().map(|v| (*v as f64) * (*v as f64)).sum::<f64>() / d as f64;
+        let inv = (1.0 / (ms + eps as f64).sqrt()) as f32;
         for j in 0..d {
             out[r * d + j] = row[j] * inv * weight[j];
         }
@@ -129,31 +131,31 @@ pub fn attention(q: &T, k: &T, v: &T, mask: MaskKind) -> T {
                     MaskKind::SlidingBidirectional(w) => (i as i64 - j as i64).abs() <= w as i64,
                 };
                 if allowed {
-                    let mut s = 0f32;
+                    let mut s = 0f64;
                     for t in 0..d {
-                        s += q.data[(i * h + head) * d + t] * k.data[(j * hkv + kvh) * d + t];
+                        s += q.data[(i * h + head) * d + t] as f64 * k.data[(j * hkv + kvh) * d + t] as f64;
                     }
-                    scores[j] = s * scale;
+                    scores[j] = (s * scale as f64) as f32;
                     if scores[j] > mx {
                         mx = scores[j];
                     }
                 }
             }
-            let mut sum = 0f32;
+            let mut sum = 0f64;
             for j in 0..sk {
                 if scores[j] > f32::NEG_INFINITY / 2.0 {
-                    scores[j] = (scores[j] - mx).exp();
-                    sum += scores[j];
+                    scores[j] = ((scores[j] - mx) as f64).exp() as f32;
+                    sum += scores[j] as f64;
                 } else {
                     scores[j] = 0.0;
                 }
             }
             for t in 0..d {
-                let mut acc = 0f32;
+                let mut acc = 0f64;
                 for j in 0..sk {
-                    acc += scores[j] / sum * v.data[(j * hkv + kvh) * d + t];
+                    acc += scores[j] as f64 / sum * v.data[(j * hkv + kvh) * d + t] as f64;
                 }
-                out[(i * h + head) * d + t] = acc;
+                out[(i * h + head) * d + t] = acc as f32;
             }
         }
     }
